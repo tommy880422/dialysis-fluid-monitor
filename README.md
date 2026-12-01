@@ -8,6 +8,46 @@
 
 > 這是課堂作業原型，判讀規則僅供示範，不能取代醫療判斷。網頁內是示範資料；自己輸入的資料只存在你的瀏覽器裡。
 
+## UI-Flow
+
+下方流程圖依照小組的[網頁原型](index.html)繪製。
+
+```mermaid
+flowchart TD
+    Home["首頁：開始今天的量測"] --> Prep{"洗澡、運動、發熱或流汗？"}
+    Prep -->|是| Rest["休息倒數"]
+    Prep -->|否| Type["選擇在家或透析後量測"]
+    Rest --> Type
+    Type --> Vitals["輸入體重、血壓和心跳"]
+    Vitals --> Skin["輸入三次皮膚水分讀數"]
+    Skin --> Variation{"三次讀數差異過大？"}
+    Variation -->|是：重新量測| Skin
+    Variation -->|否| ReDS{"適用 ReDS？"}
+    ReDS -->|是| Lung["輸入 ReDS 肺水讀數"]
+    ReDS -->|否：略過| Rating["選擇喘的程度"]
+    Lung --> Rating
+    Rating -->|完成| Result["儲存量測，顯示燈號與計分明細"]
+    Result --> Trends["看趨勢"]
+    Result --> History["回到紀錄"]
+    History -->|選擇一筆量測| Result
+```
+
+1. 在首頁按**開始今天的量測**。依序完成量測前檢查、選擇量測類型（在家或透析後）、輸入體重、血壓和心跳、三次皮膚水分讀數、ReDS 肺水讀數，以及選擇喘的程度。
+2. 若量測前回答有發熱或流汗等情況，畫面會顯示休息倒數。三次皮膚水分讀數差異過大時，畫面會提示重新量測。若設定顯示不適用 ReDS，該步會略過讀數輸入。
+3. 按**完成**後，原型會儲存這筆量測並顯示燈號與計分明細。可按**看趨勢**瀏覽圖表，或從**紀錄**選擇一筆量測再次查看結果。
+
+### 原型介面畫面
+
+這些截圖來自小組的實際網頁，使用示範資料及虛構讀數。對照流程圖，可以看到每個步驟在畫面上如何呈現。
+
+| 首頁：開始量測 | 量測：輸入讀數並查看回饋 |
+| --- | --- |
+| <img src="docs/screenshots/home.png" width="300" alt="首頁顯示上次量測狀態及開始今天的量測按鈕"> | <img src="docs/screenshots/measurement.png" width="300" alt="量測第五步顯示三次皮膚水分讀數、平均值及讀數穩定的回饋"> |
+
+| 判讀結果：燈號與計分明細 | 趨勢：比較歷次讀數 |
+| --- | --- |
+| <img src="docs/screenshots/result.png" width="300" alt="虛構量測的判讀結果顯示綠燈、分數及計分明細"> | <img src="docs/screenshots/trends.png" width="300" alt="趨勢頁顯示肺水折線圖及肺水、皮膚水分和體重切換選項"> |
+
 ## 檢查或發布修改
 
 1. 在 Codex 開啟本機的小組 Git 專案資料夾，確認目前分支有 [PR 技能檔案](.agents/skills/dialysis-monitor-pr/SKILL.md)。用瀏覽器開啟 `index.html`，以虛構讀數測試受這次修改影響的流程。
@@ -64,6 +104,46 @@ This prototype helps people on hemodialysis track fluid status at home. Users en
 [Open the demo](https://tommy880422.github.io/dialysis-fluid-monitor/)
 
 > This class project demonstrates a set of scoring rules and cannot replace clinical judgment. The demo includes sample data. Any data you enter stays in your browser.
+
+### UI-Flow (English)
+
+This flowchart follows the group's [web prototype](index.html).
+
+```mermaid
+flowchart TD
+    Home["Home: Start today's measurement"] --> Prep{"Recently bathed, exercised, felt hot, or sweated?"}
+    Prep -->|Yes| Rest["Rest timer"]
+    Prep -->|No| Type["Choose at-home or post-dialysis measurement"]
+    Rest --> Type
+    Type --> Vitals["Enter weight, blood pressure, and pulse"]
+    Vitals --> Skin["Enter three skin moisture readings"]
+    Skin --> Variation{"Do the readings vary too much?"}
+    Variation -->|Yes: repeat measurement| Skin
+    Variation -->|No| ReDS{"Is ReDS available for this profile?"}
+    ReDS -->|Yes| Lung["Enter the ReDS lung fluid reading"]
+    ReDS -->|No: skip| Rating["Select a shortness-of-breath rating"]
+    Lung --> Rating
+    Rating -->|Finish| Result["Save the measurement and show status and scoring details"]
+    Result --> Trends["View trends"]
+    Result --> History["Return to history"]
+    History -->|Select a measurement| Result
+```
+
+1. On **Home**, select **Start today's measurement**. Follow the pre-measurement check, select the measurement type (at home or after dialysis), enter weight, blood pressure and pulse, three skin moisture readings, and the ReDS lung fluid reading, then select a shortness-of-breath rating.
+2. A rest timer appears when the user answers yes to the pre-measurement check. The wizard asks for new skin moisture readings if the three entries vary too much. If the settings indicate ReDS is unavailable for this profile, the wizard skips that input.
+3. Select **Finish** to save the measurement and see its status and scoring details. Open **Trends** to see the charts or select a measurement in **History** to reopen its result.
+
+#### Prototype screens
+
+These screenshots show the group's actual interface with built-in demo data and fictional readings. Compare each screen with its step in the flowchart.
+
+| Home: start a measurement | Measurement: enter readings and see feedback |
+| --- | --- |
+| <img src="docs/screenshots/home.png" width="300" alt="Home shows the previous measurement status and the button to start today's measurement"> | <img src="docs/screenshots/measurement.png" width="300" alt="Measurement step five shows three skin moisture readings, their average, and feedback that the readings are stable"> |
+
+| Results: status and score breakdown | Trends: compare past readings |
+| --- | --- |
+| <img src="docs/screenshots/result.png" width="300" alt="Fictional measurement result with a green status, a score, and its breakdown"> | <img src="docs/screenshots/trends.png" width="300" alt="Trends screen with a lung fluid line chart and tabs for lung fluid, skin moisture, and weight"> |
 
 ### Check or publish your changes
 

@@ -11,8 +11,8 @@
 ## 檢查或發布修改
 
 1. 在 Codex 開啟本機的小組 Git 專案資料夾，確認目前分支有 [PR 技能檔案](.agents/skills/dialysis-monitor-pr/SKILL.md)。用瀏覽器開啟 `index.html`，以虛構讀數測試受這次修改影響的流程。
-2. 在 Codex 對話框輸入 `$dialysis-monitor-pr`。Codex 會告訴你是否需要開拉取請求（PR）請同學審查修改，或提供現有 PR 的連結。
-3. 要上傳這次的修改時，輸入 `$dialysis-monitor-pr push`。你需要有小組 GitHub 儲存庫的寫入權限。Codex 會推送到供同學審查的分支並回報結果。如果建議開 PR，請另外提出。
+2. 如果只想先看哪些修改會發布，或確認有沒有推送限制，在 Codex 對話框輸入 `$dialysis-monitor-pr check`。
+3. 準備好發布時，確認目前分支是 `main`，並在 Codex 對話框輸入 `$dialysis-monitor-pr`。你需要有小組 GitHub 儲存庫的寫入權限。Codex 會視需要建立提交，直接推送到 GitHub 的 `main`，並回報結果。
 
 ## 功能
 
@@ -68,8 +68,8 @@ This prototype helps people on hemodialysis track fluid status at home. Users en
 ### Check or publish your changes
 
 1. In Codex, open your local copy of the group's Git repository. Check that your branch has the [PR skill file](.agents/skills/dialysis-monitor-pr/SKILL.md). Open `index.html` in a browser and try the affected workflow with fictional readings.
-2. In Codex chat, type `$dialysis-monitor-pr`. Codex will report whether a pull request (PR) is needed to ask the group to review your changes, or point you to an existing PR.
-3. To upload the intended changes, type `$dialysis-monitor-pr push`. You need write access to the group's GitHub repository. Codex will push a review branch and report the result. If it recommends a PR, ask separately to open one.
+2. To preview what would be published or check for publishing restrictions, type `$dialysis-monitor-pr check` in Codex chat.
+3. When ready to publish, make sure your local branch is `main` and type `$dialysis-monitor-pr` in Codex chat. You need write access to the group's GitHub repository. Codex will commit the intended changes if needed, push them directly to GitHub's `main`, and report the result.
 
 ### Features
 

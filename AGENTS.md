@@ -19,6 +19,16 @@ In Codex, select the listed model when spawning the subagent. In Claude Code, us
 
 在 Codex 啟動子代理時，請選用表中的模型。在 Claude Code，請使用表中的專案子代理，由設定檔指定模型。若無法使用指定的模式、代理或模型，請說明原因，並先詢問是否可以改用其他流程或模型。
 
+### 應用程式開發
+
+- 所有應用程式的開發程式碼、圖片及其他資源都必須放在此儲存庫的 `src/` 資料夾內。
+
+### 開發理念
+
+- 優先採用簡單的解法，避免過度設計。
+- 撰寫清楚、容易理解的程式碼。
+- 開發時考量長期維護。
+
 ### 測試與發布
 
 - 先讀 [README.md](README.md) 了解居家水分監測原型。使用示範資料或虛構讀數，在瀏覽器開啟 `index.html`，重新操作受修改影響的流程。真實病人資料請留在專案之外。
@@ -34,3 +44,13 @@ In Codex, select the listed model when spawning the subagent. In Claude Code, us
 - After testing, open the group's local Git checkout in Codex on `main`. When ready to publish, type `$dialysis-monitor-pr` in chat. The [skill](.agents/skills/dialysis-monitor-pr/SKILL.md) checks the intended changes, commits them as needed, and pushes directly to GitHub's `main`.
 - To preview the changes and check for publishing restrictions, type `$dialysis-monitor-pr check`.
 - Use the group's GitHub repository as `origin` and a GitHub account with write access for pushing.
+
+### App development
+
+- Keep all app development code, images, and other app assets inside this repository's `src/` directory.
+
+### Development philosophy
+
+- Prefer simple solutions over clever ones.
+- Write code that is clear and self-explanatory.
+- Build with the long term in mind.

@@ -1,0 +1,126 @@
+/* 量測教學動畫：插圖由 Codex 生成，動作以 CSS 製作。所有 class 以 tu- 開頭，避免和 App 既有樣式衝突。
+   動畫只在 prefers-reduced-motion: no-preference 時播放；減少動態效果時顯示每一步的最後畫面。 */
+.tu{background:var(--surface);border-radius:24px;overflow:hidden}
+.tu-stage{position:relative;aspect-ratio:3/2;background:#EEF3FA;overflow:hidden}
+.tu-sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.tu-sc.on{opacity:1;visibility:visible}
+.tu-im{position:absolute;display:block;max-width:none;user-select:none;pointer-events:none}
+.tu-full{inset:0;width:100%;height:100%}
+.tu-armA{left:12.5%;top:0;width:75%;transform:scaleX(-1)}
+.tu-armB{left:12.5%;top:50%;width:75%}
+.tu-mark{position:absolute;transform:translate(-50%,-50%)}
+.tu-spot{width:9%;aspect-ratio:1;border-radius:50%;border:3px dashed #0088FF;background:#0088FF22}
+.tu-fist{width:16%;aspect-ratio:2/1}
+.tu-fist svg{width:100%;height:100%;overflow:visible}
+.tu-no{width:11%;aspect-ratio:1;border-radius:50%;border:4px solid #FF383C;display:grid;place-items:center;color:#FF383C;font-weight:800;font-size:clamp(18px,4.5vw,26px);background:#ffffffcc}
+.tu-tag{position:absolute;font-size:clamp(13px,3.4vw,16px);font-weight:700;padding:2px 10px;border-radius:12px;background:#fff;color:#000;box-shadow:0 2px 6px #0002;white-space:nowrap;transform:translate(-50%,0)}
+.tu-tag.r{color:#D92D20}.tu-tag.b{color:#0070D6}.tu-tag.mini{font-size:12px;font-weight:500;color:#6C6C70}
+.tu-probe{position:absolute;height:76%;aspect-ratio:138/900;transform-origin:50% 100%;translate:-50% 0}
+.tu-probe img{width:100%;height:100%;display:block;max-width:none}
+.tu-box{left:3%;top:0;width:18%}
+.tu-disp{position:absolute;left:5.7%;top:14.4%;width:12.5%;height:4.7%;border-radius:3px;background:transparent}
+.tu-touch{position:absolute;width:6%;aspect-ratio:1;border-radius:50%;border:3px solid #34C759;translate:-50% -50%;opacity:0}
+.tu-count{position:absolute;left:50%;bottom:5%;translate:-50% 0;display:flex;gap:8px;width:max-content}
+.tu-count span{white-space:nowrap;font-size:clamp(13px,3.4vw,16px);font-weight:700;background:#fff;color:#000;border-radius:12px;padding:3px 12px;box-shadow:0 2px 6px #0002}
+.tu-count span::before{content:"✓ ";color:#34C759}
+.tu-seat{top:2%;left:12%;height:96%;aspect-ratio:2/3}
+.tu-vline{position:absolute;left:21.6%;top:26%;height:36%;border-left:4px dashed #1F8A4C;transform-origin:50% 100%}
+.tu-say{position:absolute;left:58%;top:34%;font-size:clamp(22px,6vw,34px);font-weight:800;color:#1F8A4C;background:#fff;border-radius:16px;padding:6px 18px;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.tu-torso{top:24%;width:48%;aspect-ratio:1}
+.tu-pad{position:absolute;width:5.5%;aspect-ratio:3/4;border-radius:8px;background:#E9EDF3;border:3px solid #0088FF;translate:-50% -50%;box-shadow:0 0 0 6px #0088FF33}
+.tu-halo{position:absolute;aspect-ratio:1;border-radius:50%;border:3px dashed #0088FF;translate:-50% -50%;background:#0088FF14}
+.tu-pull{position:absolute;font-size:clamp(28px,8vw,48px);font-weight:900;color:#0088FF;line-height:1;translate:-50% -50%}
+.tu-scr{position:absolute;left:61.2%;top:25.8%;width:21.7%;height:18.7%;display:grid;place-items:center;color:#fff;text-align:center;line-height:1.1}
+.tu-scr>*{grid-area:1/1}
+.tu-scr small{display:block;font-size:clamp(10px,2.4vw,13px);opacity:.8}
+.tu-scr b{display:block;font-size:clamp(18px,5vw,30px);font-weight:800}
+.tu-go{background:#0088FF;border-radius:999px;padding:3px 12px;font-weight:700;font-size:clamp(12px,3vw,16px);opacity:0}
+.tu-prog{position:relative;display:grid;place-items:center}
+.tu-prog svg{width:clamp(48px,13vw,76px);height:auto;overflow:visible}
+.tu-prog small{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(8px,2vw,11px);font-weight:700;opacity:1}
+.tu-arc{fill:none;stroke:#34C759;stroke-width:10;stroke-linecap:round;stroke-dasharray:252;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:50% 50%}
+.tu-tap{position:absolute;left:72%;top:35%;width:7%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;translate:-50% -50%;opacity:0}
+.tu-cap{padding:14px 18px 4px;min-height:112px}
+.tu-cap .n{font-size:14px;color:var(--accent);font-weight:700;margin:0}
+.tu-cap p.c{font-size:20px;line-height:1.4;margin:2px 0 0;font-weight:600}
+.tu-dots{display:flex;gap:8px;justify-content:center;padding:4px 0 2px}
+.tu-dots button{width:44px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.tu-dots i{display:block;width:28px;height:6px;border-radius:3px;background:var(--sep);overflow:hidden}
+.tu-dots i b{display:block;height:100%;width:0;background:var(--accent)}
+.tu-dots .done i b{width:100%}
+.tu-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;padding:8px 14px 16px}
+.tu-ctl button{min-height:48px;border-radius:999px;border:0;font:inherit;font-size:16px;font-weight:600;cursor:pointer;background:var(--fill);color:var(--accent)}
+.tu-ctl .pro{background:var(--accent);color:#fff}
+.tu button:focus-visible,.tu-how summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tu-steps{margin:0;padding:0;list-style:none}
+.tu-steps li{padding:10px 0;border-top:1px solid var(--sep);display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px}
+.tu-steps li>b{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px}
+.tu-how summary{list-style:none;cursor:pointer}
+.tu-how summary::-webkit-details-marker{display:none}
+.tu-how[open] summary{margin-bottom:10px}
+.tu-how .tu-cap{min-height:96px}
+.tu-how .tu-cap p.c{font-size:18px}
+
+@media (prefers-reduced-motion:no-preference){
+ .tu-sc.on.play .tu-armA{animation:tuFade .6s ease-out both}
+ .tu-sc.on.play .tu-armB{animation:tuFade .6s .2s ease-out both}
+ .tu-sc.on.play .tu-fist{animation:tuPop .5s .8s ease-out both}
+ .tu-sc.on.play .tu-no{animation:tuPop .5s 1.6s cubic-bezier(.3,1.6,.6,1) both}
+ .tu-sc.on.play .t-fist{animation:tuFade .4s 1.2s ease-out both}
+ .tu-s1.on.play .tu-spot{animation:tuPop .5s 2.6s ease-out both,tuPulse 1.4s 3.1s ease-in-out infinite}
+ .tu-sc.on.play .t-spot{animation:tuFade .4s 2.9s ease-out both}
+ .tu-sc.on.play .p2{animation:tuTouch 6s ease-in-out both}
+ .tu-s2.on.play .tu-disp{animation:tuDisp 6s linear both}
+ .tu-s2.on.play .tu-touch{animation:tuRipple 6s ease-out both}
+ .tu-sc.on.play .t-light{animation:tuLight 6s linear both}
+ .tu-sc.on.play .p3{animation:tuTap3 7s ease-in-out both}
+ .tu-s3.on.play .tu-disp{animation:tuDisp3 7s linear both}
+ .tu-sc.on.play .tu-count span{opacity:0}
+ .tu-sc.on.play .tu-count span:nth-child(1){animation:tuFade .3s 2s both}
+ .tu-sc.on.play .tu-count span:nth-child(2){animation:tuFade .3s 3.9s both}
+ .tu-sc.on.play .tu-count span:nth-child(3){animation:tuFade .3s 5.8s both}
+ .tu-sc.on.play .tu-vline{animation:tuGrow .8s .6s ease-out both}
+ .tu-sc.on.play .tu-say{animation:tuPop .5s 1.5s cubic-bezier(.3,1.6,.6,1) both}
+ .tu-r2.on.play .vest{animation:tuFade 1s 1s ease-in-out both}
+ .tu-r2.on.play .tu-halo{animation:tuPop .5s 2.2s ease-out both,tuPulse 1.4s 2.7s ease-in-out infinite}
+ .tu-sc.on.play .t-f{animation:tuFade .4s 2.6s both}
+ .tu-sc.on.play .tu-pad{animation:tuPadIn .7s 3.6s ease-out both}
+ .tu-sc.on.play .t-b{animation:tuFade .4s 4.2s both}
+ .tu-r3.on.play .tu-pull{animation:tuFade .3s .8s both,tuTug 1.2s 1.1s ease-in-out 3}
+ .tu-r3.on.play .t-pull{animation:tuFade .4s 1s both}
+ .tu-r3.on.play .tu-halo{animation:tuPop .5s 3s ease-out both,tuPulse 1.4s 3.5s ease-in-out infinite}
+ .tu-r3.on.play .t-fit{animation:tuFade .4s 3.3s both}
+ .tu-r4.on.play .tu-go{animation:tuShowHide 2.2s .2s linear both}
+ .tu-r4.on.play .tu-tap{animation:tuRippleTap .7s 1.3s ease-out forwards}
+ .tu-r4.on.play .tu-prog{animation:tuFade .3s 2.3s both}
+ .tu-r4.on.play .tu-arc{animation:tuArc 4s 2.4s linear both}
+ .tu-r4.on.play .t-quiet{animation:tuFade .4s 2.8s both}
+ .tu-r5.on.play .tu-scr .num{animation:tuFade .4s .6s both}
+ .tu-r5.on.play .t-in{animation:tuFade .4s 2s both}
+ .tu.paused .tu-sc.on.play *,.tu.paused .tu-dots i b{animation-play-state:paused!important}
+ .tu-dots .cur i b{animation:tuBar var(--dur) linear both}
+}
+@media (prefers-reduced-motion:reduce){
+ .tu-disp{background:#7FE3A0}
+ .tu-dots .cur i b{width:100%}
+}
+@keyframes tuFade{from{opacity:0}to{opacity:1}}
+@keyframes tuPop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes tuPulse{50%{scale:1.15}}
+@keyframes tuBar{to{width:100%}}
+@keyframes tuGrow{from{scale:1 0}to{scale:1 1}}
+@keyframes tuPadIn{from{opacity:0;transform:translateY(-80%) scale(1.4)}to{opacity:1;transform:none}}
+@keyframes tuTug{50%{translate:calc(-50% + 24px) -50%}}
+@keyframes tuShowHide{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+@keyframes tuRippleTap{0%{opacity:1;scale:.4}100%{opacity:0;scale:1.8}}
+@keyframes tuArc{from{stroke-dashoffset:252}to{stroke-dashoffset:0}}
+/* probe comes down, touches, eases off a little and holds */
+@keyframes tuTouch{0%{transform:translateY(-55%) rotate(-12deg);opacity:0}12%{opacity:1}40%{transform:translateY(4%) rotate(-12deg)}48%{transform:translateY(4%) rotate(-12deg)}58%,100%{transform:translateY(1%) rotate(-12deg)}}
+@keyframes tuDisp{0%,40%{background:transparent}44%,100%{background:#7FE3A0}}
+@keyframes tuRipple{0%,40%{opacity:0;scale:.5}46%{opacity:1;scale:1}70%,100%{opacity:0;scale:1.8}}
+@keyframes tuLight{0%,42%{opacity:0}48%,100%{opacity:1}}
+@keyframes tuTap3{0%{transform:translateY(-45%) rotate(-12deg)}
+ 20%,26%{transform:translateY(2%) rotate(-12deg)}34%{transform:translateY(-30%) rotate(-12deg)}
+ 47%,53%{transform:translateY(2%) rotate(-12deg)}61%{transform:translateY(-30%) rotate(-12deg)}
+ 74%,80%{transform:translateY(2%) rotate(-12deg)}90%,100%{transform:translateY(-30%) rotate(-12deg)}}
+@keyframes tuDisp3{0%,19%,28%,46%,55%,73%,82%,100%{background:transparent}21%,26%,48%,53%,75%,80%{background:#7FE3A0}}

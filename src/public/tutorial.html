@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>量測教學</title>
+<!-- 獨立的量測教學頁：只播放動畫、不需要伺服器，可直接放在 GitHub Pages。
+     與 App 共用 tutorial.js、tutorial.css 與 img/tutorial/。 -->
+<style>
+:root{
+  --bg:#F2F2F7; --surface:#FFFFFF; --ink:#000000; --muted:#8A8A8E; --sep:#C6C6C8; --fill:#7676801f; --accent:#0088FF;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000000; --surface:#1C1C1E; --ink:#FFFFFF; --muted:#98989F; --sep:#38383A; --fill:#7676803d; --accent:#0091FF; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+h1,p{margin:0}
+h1{font-size:34px;font-weight:700;line-height:1.2}
+.wrap{max-width:560px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.view{display:flex;flex-direction:column;gap:22px}
+.language-picker{display:flex;justify-content:flex-end;margin-bottom:12px}
+.seg{display:flex;background:var(--fill);border-radius:999px;padding:3px}
+.seg button{flex:1;font:inherit;font-size:14px;font-weight:500;border:0;background:none;color:var(--ink);border-radius:999px;padding:7px 0;cursor:pointer}
+.seg button.on{background:var(--surface);font-weight:700;box-shadow:0 2px 6px #0000001a}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.language-picker .seg button{flex:none;min-height:44px;padding-inline:14px;white-space:nowrap}
+.card{background:var(--surface);border-radius:24px;padding:18px}
+.lt .date{font-size:13px;font-weight:500;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);padding:0 16px}
+</style>
+<link rel="stylesheet" href="tutorial.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="language-picker">
+    <div class="seg" id="language" role="group" aria-label="語言">
+      <button type="button" data-lang="zh-Hant" lang="zh-Hant">繁體中文</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </div>
+  </div>
+  <main id="app"></main>
+</div>
+
+<script src="tutorial.js"></script>
+<script>
+"use strict";
+// tutorial.js 在 App 裡用到的共用函式，這裡提供最小版本。
+const LANGUAGE_KEY = "fluid-monitor-language";  // 與 App 相同，語言設定互通
+const EN = { "右手": "right", "左手": "left", "語言": "Language" };
+for(const [k, v] of Object.entries(Tutorial.EN)) if(!(k in EN)) EN[k] = v;
+let language = "zh-Hant";
+try { if(localStorage.getItem(LANGUAGE_KEY) === "en") language = "en"; } catch(e) {}
+function t(message, ...values){
+  const template = language === "en" ? EN[message] ?? message : message;
+  return template.replace(/\{(\d+)\}/g, (_, i) => values[i]);
+}
+const state = { profile: { fistula: "left" } };  // 示範：瘻管在左手，量右手
+const P = {};
+const topbar = () => "";  // 獨立頁沒有返回首頁
+const title = (sub, h) => `<header class="lt"><p class="date">${sub}</p><h1>${h}</h1></header>`;
+
+const buttons = document.querySelectorAll("#language button");
+function render(){
+  Tutorial.stop();
+  document.documentElement.lang = language;
+  document.title = t("量測教學");
+  document.querySelector("#language").setAttribute("aria-label", t("語言"));
+  buttons.forEach(b => { const on = b.dataset.lang === language; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  document.querySelector("#app").innerHTML = `<div class="view">${Tutorial.view()}</div>`;
+  Tutorial.bindView();
+}
+buttons.forEach(b => b.onclick = () => {
+  if(b.dataset.lang === language) return;
+  language = b.dataset.lang;
+  try { localStorage.setItem(LANGUAGE_KEY, language); } catch(e) {}
+  render();
+});
+render();
+</script>
+</body>
+</html>

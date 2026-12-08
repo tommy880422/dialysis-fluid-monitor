@@ -38,7 +38,7 @@ flowchart TD
 1. 在首頁按**開始今天的量測**。依序完成量測前檢查、選擇量測類型（在家或透析後）、輸入體重、血壓和心跳、三次皮膚水分讀數、ReDS 肺水讀數，以及選擇喘的程度。
 2. 若量測前回答有發熱或流汗等情況，畫面會顯示休息倒數。三次皮膚水分讀數差異過大時，畫面會提示重新量測。若設定顯示不適用 ReDS，該步會略過讀數輸入。
 3. 按**完成**後，原型會儲存這筆量測並顯示燈號與計分明細。可按**看趨勢**瀏覽圖表，或從**紀錄**選擇一筆量測再次查看結果。
-4. 首頁的**看量測教學動畫**開啟皮膚水分與 ReDS 的教學動畫。量測精靈的皮膚水分與 ReDS 步驟也有**怎麼量？**，展開後播放該步驟的動畫，不影響輸入（虛線箭頭）。
+4. 首頁的**看量測教學動畫**開啟皮膚水分與 ReDS 的教學動畫。量測精靈的皮膚水分與 ReDS 步驟也有**怎麼量？**，展開後播放該步驟的動畫，不影響輸入（虛線箭頭）。同一組動畫也有不需要伺服器的獨立頁 `src/public/tutorial.html`，可在 GitHub Pages 開啟：<https://tommy880422.github.io/dialysis-fluid-monitor/src/public/tutorial.html>。
 
 ### 原型介面畫面
 
@@ -139,7 +139,7 @@ flowchart TD
 1. On **Home**, select **Start today's measurement**. Follow the pre-measurement check, select the measurement type (at home or after dialysis), enter weight, blood pressure and pulse, three skin moisture readings, and the ReDS lung fluid reading, then select a shortness-of-breath rating.
 2. A rest timer appears when the user answers yes to the pre-measurement check. The wizard asks for new skin moisture readings if the three entries vary too much. If the settings indicate ReDS is unavailable for this profile, the wizard skips that input.
 3. Select **Finish** to save the measurement and see its status and scoring details. Open **Trends** to see the charts or select a measurement in **History** to reopen its result.
-4. On **Home**, **Watch measurement tutorials** opens the skin moisture and ReDS animations. The skin moisture and ReDS steps of the wizard also offer **How to measure?**, which expands that step's animation without affecting the inputs (dashed arrows).
+4. On **Home**, **Watch measurement tutorials** opens the skin moisture and ReDS animations. The skin moisture and ReDS steps of the wizard also offer **How to measure?**, which expands that step's animation without affecting the inputs (dashed arrows). The same animations are also on a standalone page that needs no server, `src/public/tutorial.html`, which opens on GitHub Pages: <https://tommy880422.github.io/dialysis-fluid-monitor/src/public/tutorial.html>.
 
 #### Prototype screens
 

@@ -1,0 +1,78 @@
+name: Classroom preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: classroom-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Set preview deadline
+        run: echo "PREVIEW_DEADLINE=$(($(date +%s) + 3540))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Install app dependencies
+        working-directory: src
+        run: npm ci
+      - name: Install ngrok
+        run: |
+          curl -fsSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo gpg --dearmor -o /usr/share/keyrings/ngrok.gpg
+          echo 'deb [signed-by=/usr/share/keyrings/ngrok.gpg] https://ngrok-agent.s3.amazonaws.com bookworm main' | sudo tee /etc/apt/sources.list.d/ngrok.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y ngrok
+      - name: Start and check preview
+        working-directory: src
+        env:
+          NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
+          PREVIEW_URL: ${{ vars.NGROK_PREVIEW_URL }}
+        run: |
+          set -euo pipefail
+          [[ "$PREVIEW_URL" =~ ^https://[a-zA-Z0-9.-]+$ ]] || { echo 'Set NGROK_PREVIEW_URL to the reserved HTTPS hostname.'; exit 1; }
+          [[ -n "$NGROK_AUTHTOKEN" ]] || { echo 'Missing NGROK_AUTHTOKEN secret.'; exit 1; }
+          env -u NGROK_AUTHTOKEN node server/index.js &
+          app_pid=$!
+          tunnel_pid=''
+          cleanup() { kill "$app_pid" ${tunnel_pid:+"$tunnel_pid"} 2>/dev/null || true; }
+          trap cleanup EXIT
+          ngrok http --url "$PREVIEW_URL" http://127.0.0.1:3002 > /dev/null 2>&1 &
+          tunnel_pid=$!
+          unset NGROK_AUTHTOKEN
+          (( $(date +%s) < PREVIEW_DEADLINE )) || { echo "Setup took too long; start a new run."; exit 1; }
+          ready=false
+          attempts=0
+          while (( attempts < 30 )); do
+            attempts=$((attempts + 1))
+            kill -0 "$app_pid" "$tunnel_pid" 2>/dev/null || break
+            if curl -fsS --max-time 3 http://127.0.0.1:4040/api/tunnels | jq -e --arg url "$PREVIEW_URL" '.tunnels | any(.public_url == $url)' >/dev/null &&
+               html=$(curl -fsS --max-time 5 -H 'ngrok-skip-browser-warning: true' "$PREVIEW_URL/") &&
+               [[ "${html,,}" == *'<html'* ]] &&
+               curl -fsS --max-time 5 -H 'ngrok-skip-browser-warning: true' "$PREVIEW_URL/api/state" | jq -e '(. | keys == ["profile", "records"]) and (.profile | type == "object") and (.records | type == "array")' >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+          (( $(date +%s) < PREVIEW_DEADLINE )) || { echo "Preview deadline reached."; exit 1; }
+          "$ready" || { echo 'Preview did not become ready. Check the reserved URL and token setup.'; exit 1; }
+          expiry=$(date -u -d "@$PREVIEW_DEADLINE" '+%Y-%m-%d %H:%M UTC')
+          echo "Preview ready: $PREVIEW_URL"
+          echo "Scheduled to stop by: $expiry"
+          echo "### Preview ready" >> "$GITHUB_STEP_SUMMARY"
+          echo "Open $PREVIEW_URL while this run is in progress. Stops by $expiry." >> "$GITHUB_STEP_SUMMARY"
+          while (( $(date +%s) < PREVIEW_DEADLINE )); do
+            kill -0 "$app_pid" "$tunnel_pid" 2>/dev/null || { echo 'Preview process stopped.'; exit 1; }
+            sleep 5
+          done

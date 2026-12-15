@@ -8,6 +8,14 @@
 
 > 這是課堂作業原型，判讀規則僅供示範，不能取代醫療判斷。網頁內是示範資料；自己輸入的資料只存在你的瀏覽器裡。
 
+## 啟動 ngrok 線上預覽
+
+在 Codex 或 Claude Code 開啟小組的 Git 專案，並使用有小組 GitHub 儲存庫寫入權限的帳號。在對話框貼上這段提示詞。
+
+> 請從 GitHub 的 `main` 分支啟動本儲存庫的 **Classroom preview** GitHub Actions 工作流程。等到執行記錄出現 **Preview ready**，確認 ngrok 連結能開啟，再把網址和預計結束時間給我。
+
+[開啟居家水分監測預覽](https://dialysis-monitor-demo.ngrok.app)。連結只在工作流程執行期間有效，包含啟動時間最多 60 分鐘。任何取得連結的人都可開啟，請只使用虛構資料。
+
 ## UI-Flow
 
 下方流程圖依照小組的[網頁原型](index.html)繪製。
@@ -108,6 +116,14 @@ This prototype helps people on hemodialysis track fluid status at home. Users en
 [Open the demo](https://tommy880422.github.io/dialysis-fluid-monitor/)
 
 > This class project demonstrates a set of scoring rules and cannot replace clinical judgment. The demo includes sample data. Any data you enter stays in your browser.
+
+### Start the live ngrok preview
+
+Open the group repository in Codex or Claude Code and use a GitHub account with write access to the repository. Paste this prompt into the agent chat.
+
+> Start this repository’s **Classroom preview** GitHub Actions workflow from `main`. Wait until the run reports **Preview ready**, verify that the public ngrok link opens, and give me the link and when it will close.
+
+[Open the Dialysis Monitor preview](https://dialysis-monitor-demo.ngrok.app). The link works while the workflow is running, for up to 60 minutes including setup. Anyone with the link can open it. Use fictional data only.
 
 ### UI-Flow (English)
 

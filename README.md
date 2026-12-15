@@ -16,6 +16,10 @@
 
 [開啟居家水分監測預覽](https://dialysis-monitor-demo.ngrok.app)。連結只在工作流程執行期間有效，包含啟動時間最多 60 分鐘。任何取得連結的人都可開啟，請只使用虛構資料。
 
+**停止預覽時，在同一個對話框貼上這段提示詞。**
+
+> 請取消本儲存庫中正在執行的 **Classroom preview** GitHub Actions 工作流程，停止本組的 ngrok 預覽。確認執行已結束，而且公開網址已無法開啟應用程式。如果有其他預覽正在排隊，請告訴我。如果目前沒有預覽在執行，請告訴我已停止。
+
 ## UI-Flow
 
 下方流程圖依照小組的[網頁原型](index.html)繪製。
@@ -124,6 +128,10 @@ Open the group repository in Codex or Claude Code and use a GitHub account with 
 > Start this repository’s **Classroom preview** GitHub Actions workflow from `main`. Wait until the run reports **Preview ready**, verify that the public ngrok link opens, and give me the link and when it will close.
 
 [Open the Dialysis Monitor preview](https://dialysis-monitor-demo.ngrok.app). The link works while the workflow is running, for up to 60 minutes including setup. Anyone with the link can open it. Use fictional data only.
+
+**To stop the preview, paste this prompt into the same agent chat.**
+
+> Stop this group’s ngrok preview by cancelling the active **Classroom preview** GitHub Actions run in this repository. Verify that the run has ended and the public preview URL no longer serves the app. If another preview run is queued, let me know. If no preview is running, tell me it’s already stopped.
 
 ### UI-Flow (English)
 

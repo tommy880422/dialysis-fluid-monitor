@@ -32,7 +32,8 @@ jobs:
           curl -fsSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo gpg --dearmor -o /usr/share/keyrings/ngrok.gpg
           echo 'deb [signed-by=/usr/share/keyrings/ngrok.gpg] https://ngrok-agent.s3.amazonaws.com bookworm main' | sudo tee /etc/apt/sources.list.d/ngrok.list >/dev/null
           sudo apt-get update -qq
-          sudo apt-get install -y ngrok
+          sudo apt-get install -y ngrok=3.39.14
+          ngrok version
       - name: Start and check preview
         working-directory: src
         env:
@@ -47,7 +48,8 @@ jobs:
           tunnel_pid=''
           cleanup() { kill "$app_pid" ${tunnel_pid:+"$tunnel_pid"} 2>/dev/null || true; }
           trap cleanup EXIT
-          ngrok http --url "$PREVIEW_URL" http://127.0.0.1:3002 > /dev/null 2>&1 &
+          ngrok_log="$RUNNER_TEMP/ngrok.log"
+          ngrok http --url "$PREVIEW_URL" --log stdout http://127.0.0.1:3002 > "$ngrok_log" 2>&1 &
           tunnel_pid=$!
           unset NGROK_AUTHTOKEN
           (( $(date +%s) < PREVIEW_DEADLINE )) || { echo "Setup took too long; start a new run."; exit 1; }
@@ -66,7 +68,7 @@ jobs:
             sleep 2
           done
           (( $(date +%s) < PREVIEW_DEADLINE )) || { echo "Preview deadline reached."; exit 1; }
-          "$ready" || { echo 'Preview did not become ready. Check the reserved URL and token setup.'; exit 1; }
+          "$ready" || { echo 'Preview did not become ready. Check the reserved URL and token setup.'; echo '--- ngrok log (last 50 lines) ---'; tail -n 50 "$ngrok_log" || true; exit 1; }
           expiry=$(date -u -d "@$PREVIEW_DEADLINE" '+%Y-%m-%d %H:%M UTC')
           echo "Preview ready: $PREVIEW_URL"
           echo "Scheduled to stop by: $expiry"
